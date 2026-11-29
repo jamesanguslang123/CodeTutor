@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CODETUTOR</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h1>CODETUTOR<span>.</span></h1>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="learn.html">Learn</a>
+            <a href="about.html">About</a>
+
+            <button
+                type="button"
+                class="profile-nav-button"
+                id="open-profile"
+            >
+                Profile & settings
+            </button>
+        </nav>
+    </header>
+
+
+    <main class="app-container">
+
+        <aside class="ai-sidebar">
+
+            <div class="ai-header">
+                <div>
+                    <h2>CODETUTOR AI</h2>
+                    <p>Your personal Python assistant</p>
+                </div>
+
+                <span>Online</span>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+
+                <p class="ai-message">
+                    Hello! I'm CODETUTOR. Ask me Python questions or run
+                    your code and I'll help explain any errors.
+                </p>
+
+            </div>
+
+            <div class="chat-input">
+                <input
+                    type="text"
+                    id="question-input"
+                    placeholder="Ask a Python question..."
+                >
+
+                <button id="send-button">Send</button>
+            </div>
+
+        </aside>
+
+
+        <section class="workspace">
+
+            <div class="workspace-header">
+                <div>
+                    <h2>Python Workspace</h2>
+                    <p>Write, run and understand Python code.</p>
+                </div>
+
+                <span class="language-tag">PYTHON 3</span>
+            </div>
+
+
+            <div class="editor">
+
+                <div class="editor-toolbar">
+                    <span class="file-name">● &nbsp; main.py</span>
+                    <span class="editor-status">Ready to code</span>
+                </div>
+
+                <div id="code-editor"></div>
+
+                <div class="editor-footer">
+                    <p id="character-count">Characters: 0</p>
+
+                    <button id="run-button">
+                        ▶ &nbsp; Run Code
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="workspace-tip">
+                <span>TIP</span>
+
+                Run your code to see its output. If something goes wrong,
+                CODETUTOR will help you understand why.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- OUTPUT MODAL -->
+
+    <div class="modal-overlay" id="output-modal">
+
+        <div class="output-modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="success-indicator" id="modal-status">
+                        ● RUNNING
+                    </span>
+
+                    <h2 id="modal-title">Program executing</h2>
+                </div>
+
+                <button id="close-modal" class="close-button">
+                    &times;
+                </button>
+
+            </div>
+
+            <p class="output-description" id="modal-description">
+                Your Python program is running. Please wait...
+            </p>
+
+            <pre id="modal-output"></pre>
+
+            <button id="done-button">Done</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- LEARNER PROFILE -->
+
+    <div
+        class="profile-overlay"
+        id="profile-overlay"
+        aria-hidden="true"
+    >
+
+        <section
+            class="profile-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-title"
+        >
+
+            <button
+                type="button"
+                class="profile-close"
+                id="close-profile"
+                aria-label="Close settings"
+            >
+                &times;
+            </button>
+
+            <p class="profile-eyebrow">YOUR LEARNING SPACE</p>
+
+            <h2 id="profile-title">Learner profile</h2>
+
+            <p class="profile-intro">
+                Choose how CODETUTOR should teach and explain Python to you.
+            </p>
+
+
+            <label for="python-level">
+                Python experience
+            </label>
+
+            <select id="python-level">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+
+
+            <label for="learning-focus">
+                What are you learning for?
+            </label>
+
+            <select id="learning-focus">
+                <option value="General Python">General Python</option>
+                <option value="Higher Computing Science">
+                    Higher Computing Science
+                </option>
+                <option value="Schoolwork">Schoolwork</option>
+                <option value="Personal projects">Personal projects</option>
+            </select>
+
+
+            <label for="explanation-style">
+                Preferred explanation style
+            </label>
+
+            <select id="explanation-style">
+                <option value="Simple">Simple and clear</option>
+                <option value="Step-by-step">Step by step</option>
+                <option value="Technical">More technical detail</option>
+            </select>
+
+
+            <div class="profile-note">
+                <strong>These settings affect your AI tutor.</strong>
+                <br>
+                CODETUTOR will use them when answering questions,
+                explaining errors and suggesting code changes.
+            </div>
+
+
+            <div class="profile-actions">
+
+                <button
+                    type="button"
+                    class="profile-save"
+                    id="save-profile"
+                >
+                    Save preferences
+                </button>
+
+                <button
+                    type="button"
+                    class="profile-cancel"
+                    id="cancel-profile"
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+            <p
+                class="profile-saved"
+                id="profile-saved"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+    </div>
+
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
